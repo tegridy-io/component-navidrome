@@ -1,0 +1,5 @@
+parameters:
+  navidrome:
+    =_metadata:
+      multi_tenant: true
+    namespace: syn-navidrome

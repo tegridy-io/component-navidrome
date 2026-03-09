@@ -1,0 +1,6 @@
+name: navidrome
+title: Navidrome Music Streaming Server
+version: master
+start_page: ROOT:index.adoc
+nav:
+  - modules/ROOT/partials/nav.adoc

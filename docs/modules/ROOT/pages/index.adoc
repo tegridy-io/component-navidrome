@@ -1,0 +1,5 @@
+= Navidrome Music Streaming Server
+
+navidrome is a Commodore component to manage Navidrome Music Streaming Server.
+
+See the xref:references/parameters.adoc[parameters] reference for further details.
