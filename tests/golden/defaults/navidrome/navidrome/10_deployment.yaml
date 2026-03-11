@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    syn.tools/source: https://github.com/tegridy-io/component-navidrome.git
+  labels:
+    app.kubernetes.io/instance: navidrome
+    app.kubernetes.io/managed-by: commodore
+    app.kubernetes.io/name: navidrome
+    app.kubernetes.io/part-of: syn
+    app.kubernetes.io/version: 0.60.3
+  name: navidrome
+spec:
+  minReadySeconds: 30
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: navidrome
+      app.kubernetes.io/name: navidrome
+      app.kubernetes.io/version: 0.60.3
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: navidrome
+        app.kubernetes.io/name: navidrome
+        app.kubernetes.io/version: 0.60.3
+    spec:
+      containers:
+        - args: []
+          env:
+            - name: ND_ENABLESHARING
+              value: 'false'
+            - name: ND_ENABLETRANSCODINGCONFIG
+              value: 'true'
+            - name: ND_LOGLEVEL
+              value: info
+            - name: ND_MUSICFOLDER
+              value: /music
+            - name: ND_PROMETHEUS_ENABLED
+              value: 'false'
+            - name: ND_SESSIONTIMEOUT
+              value: 24h
+            - name: TZ
+              value: UTC
+          image: docker.io/deluan/navidrome:0.60.3
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            tcpSocket:
+              port: 4533
+            timeoutSeconds: 1
+          name: navidrome
+          ports:
+            - containerPort: 4533
+              name: http
+          readinessProbe:
+            failureThreshold: 3
+            initialDelaySeconds: 0
+            periodSeconds: 10
+            tcpSocket:
+              port: 4533
+            timeoutSeconds: 1
+          resources: {}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          startupProbe:
+            failureThreshold: 30
+            initialDelaySeconds: 0
+            periodSeconds: 5
+            tcpSocket:
+              port: 4533
+            timeoutSeconds: 1
+          stdin: false
+          tty: false
+          volumeMounts:
+            - mountPath: /config
+              name: config
+            - mountPath: /music
+              name: library
+      imagePullSecrets: []
+      initContainers: []
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: navidrome-config
+        - name: library
+          persistentVolumeClaim:
+            claimName: navidrome-library

@@ -1,5 +1,40 @@
 parameters:
   navidrome:
     =_metadata:
+      multi_instance: true
       multi_tenant: true
-    namespace: syn-navidrome
+
+    namespace: ${_instance}
+    namespaceMetadata: {}
+
+    charts:
+      navidrome:
+        source: https://djjudas21.github.io/charts
+        version: 6.8.1
+
+    images:
+      navidrome:
+        registry: docker.io
+        repository: deluan/navidrome
+        tag: 0.60.3
+
+    resources:
+      navidrome: {}
+        # requests:
+        #   cpu: 100m
+        #   memory: 128Mi
+        # limits:
+        #   cpu: 500m
+        #   memory: 512Mi
+
+    storage:
+      config:
+        mode: 'ReadWriteOnce'
+        class: 'ceph-block'
+        size: '1Gi'
+      library:
+        mode: 'ReadWriteOnce'
+        class: 'ceph-block'
+        size: '10Gi'
+
+    helmValues: {}
